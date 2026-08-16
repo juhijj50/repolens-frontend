@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  background: theme("colors.ink.950");
+  color: theme("colors.ink.100");
+  font-family: theme("fontFamily.sans");
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection color that matches the accent */
+::selection {
+  background: theme("colors.accent.glow");
+  color: theme("colors.accent.DEFAULT");
+}
+
+/* Scrollbars — subtle, dark, not annoying */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: theme("colors.ink.700");
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme("colors.ink.600");
+}
+
+/* Prose overrides for chat markdown */
+.prose-chat {
+  color: theme("colors.ink.100");
+  line-height: 1.65;
+}
+.prose-chat p {
+  margin: 0.6em 0;
+}
+.prose-chat p:first-child {
+  margin-top: 0;
+}
+.prose-chat p:last-child {
+  margin-bottom: 0;
+}
+.prose-chat code {
+  font-family: theme("fontFamily.mono");
+  font-size: 0.875em;
+  background: theme("colors.ink.800");
+  color: theme("colors.accent.DEFAULT");
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid theme("colors.ink.700");
+}
+.prose-chat pre {
+  background: theme("colors.ink.900");
+  border: 1px solid theme("colors.ink.700");
+  border-radius: 6px;
+  padding: 0.75em 1em;
+  overflow-x: auto;
+  margin: 0.8em 0;
+}
+.prose-chat pre code {
+  background: transparent;
+  color: theme("colors.ink.100");
+  border: none;
+  padding: 0;
+  font-size: 0.875em;
+}
+.prose-chat ul,
+.prose-chat ol {
+  padding-left: 1.5em;
+  margin: 0.6em 0;
+}
+.prose-chat li {
+  margin: 0.3em 0;
+}
+.prose-chat strong {
+  color: theme("colors.ink.50");
+  font-weight: 600;
+}
+.prose-chat a {
+  color: theme("colors.accent.DEFAULT");
+  text-decoration: underline;
+  text-decoration-color: theme("colors.accent.glow");
+  text-underline-offset: 3px;
+}
+.prose-chat a:hover {
+  text-decoration-color: theme("colors.accent.DEFAULT");
+}
+
+/* Subtle grid background pattern for the landing page */
+.bg-grid {
+  background-image:
+    linear-gradient(theme("colors.ink.800") 1px, transparent 1px),
+    linear-gradient(90deg, theme("colors.ink.800") 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+
+/* React Flow overrides so it matches our theme */
+.react-flow__node {
+  font-family: theme("fontFamily.sans");
+}
+.react-flow__edge-path {
+  stroke: theme("colors.ink.600");
+  stroke-width: 1.5;
+}
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: theme("colors.accent.DEFAULT");
+}
+.react-flow__controls {
+  background: theme("colors.ink.900");
+  border: 1px solid theme("colors.ink.700");
+  border-radius: 6px;
+  box-shadow: none;
+}
+.react-flow__controls-button {
+  background: transparent;
+  border-bottom: 1px solid theme("colors.ink.700");
+  color: theme("colors.ink.300");
+}
+.react-flow__controls-button:hover {
+  background: theme("colors.ink.800");
+  color: theme("colors.ink.100");
+}
+.react-flow__background {
+  background: theme("colors.ink.950");
+}
